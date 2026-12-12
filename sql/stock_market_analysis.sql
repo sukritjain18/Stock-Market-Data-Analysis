@@ -37,7 +37,7 @@ WITH RankedStock AS(
 SELECT [Date],Ticker,[Close],
 ROW_NUMBER() OVER(PARTITION BY Ticker ORDER BY[Close] DESC)
 AS Rank_No FROM DailyStockData)
-SELECT FORMAT([Date],'dd-MM-yy') AS [Date],Ticker,[Close]
+SELECT Rank_No, FORMAT([Date],'dd-MM-yy') AS [Date],Ticker,[Close]
 FROM RankedStock
 WHERE Rank_No<=10
 ORDER BY Ticker,[Close] DESC;
@@ -164,7 +164,7 @@ SELECT Ticker,Year_Month,Monthly_Return,
 RANK() OVER(PARTITION BY Ticker ORDER BY Monthly_Return DESC) AS Best_Rank,
 RANK() OVER(PARTITION BY Ticker ORDER BY Monthly_Return ASC) AS Worst_Rank
 FROM MonthlyStocksData)
-SELECT Ticker,Year_Month,ROUND(CAST(Monthly_Return AS FLOAT)*100,2) AS Monthly_Return_Percent,
+SELECT Ticker,Year_Month,ROUND(CAST(Monthly_Return AS FLOAT),2) AS Monthly_Return_Percent,
 CASE
     WHEN Best_Rank<=3 THEN 'Top 3 Months'
     WHEN Worst_Rank<=3 THEN 'Bottom 3 Months'
@@ -189,66 +189,7 @@ WHERE S.Ticker<>'^NSEI'
 AND N.Ticker='^NSEI'
 ORDER BY Return_Difference_Percentage_Points DESC;
 
--- TASK/15 : Cumulative monthly returns
-
-WITH ValidReturns AS(
-    SELECT Ticker,Year_Month,
-    CAST(Monthly_Return AS FLOAT) AS Monthly_Return
-    FROM MonthlyStocksData
-    WHERE Monthly_Return IS NOT NULL
-    AND Monthly_Return>-1
-),
-CumulativeReturns AS(
-    SELECT Ticker,Year_Month,Monthly_Return,
-    EXP(
-        SUM(LOG(1.0+Monthly_Return)) OVER(
-            PARTITION BY Ticker
-            ORDER BY Year_Month
-            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-        )
-    )-1 AS Cumulative_Return
-    FROM ValidReturns
-)
-SELECT Ticker,Year_Month,
-ROUND(Monthly_Return*100,2) AS Monthly_Return_Percent,
-ROUND(Cumulative_Return*100,2) AS Cumulative_Return_Percent
-FROM CumulativeReturns
-ORDER BY Ticker,Year_Month;
-
--- TASK/16 : Consecutive Positive-Return Trading Days
-
-WITH DailyData AS(
-    SELECT [Date],Ticker,[Close],
-    LAG([Close]) OVER(
-        PARTITION BY Ticker
-        ORDER BY [Date]
-    ) AS Previous_Close
-    FROM DailyStockData
-),
-Returns AS(
-    SELECT [Date],Ticker,
-    ([Close]-Previous_Close)*100.0/
-    NULLIF(Previous_Close,0) AS Daily_Return_Percent
-    FROM DailyData
-),
-PreviousReturns AS(
-    SELECT [Date],Ticker,Daily_Return_Percent,
-    LAG(Daily_Return_Percent) OVER(
-        PARTITION BY Ticker
-        ORDER BY [Date]
-    ) AS Previous_Day_Return
-    FROM Returns
-)
-SELECT FORMAT([Date],'dd-MM-yy') AS [Date],
-Ticker,
-ROUND(Daily_Return_Percent,2) AS Daily_Return_Percent,
-ROUND(Previous_Day_Return,2) AS Previous_Day_Return_Percent
-FROM PreviousReturns
-WHERE Daily_Return_Percent>0
-AND Previous_Day_Return>0
-ORDER BY Ticker,[Date];
-
--- TASK/17 : Create a SQL View for Power BI
+-- TASK/15 : Create a SQL View for Power BI
 
 CREATE VIEW vw_StockDailyReturns AS
 WITH DailyData AS(SELECT [Date],Ticker,[Close],Volume,LAG([Close])
