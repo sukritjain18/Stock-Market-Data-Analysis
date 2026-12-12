@@ -1,4 +1,16 @@
-# 📈 Stock Market Data Analysis
+<h1 align="center">📈 Stock Market Data Analysis</h1>
+
+<p align="center">
+  Analysis of Indian large-cap stocks and the NIFTY 50 using Python, SQL Server and Power BI.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/SQL%20Server-CC2927?style=flat&logo=microsoftsqlserver&logoColor=white" alt="SQL Server">
+  <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=flat&logo=powerbi&logoColor=black" alt="Power BI">
+</p>
+
+---
 
 
 ## 📌 Project Overview
