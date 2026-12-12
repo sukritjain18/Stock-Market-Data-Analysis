@@ -1,9 +1,12 @@
-#📈 Stock Market Data Analysis
+# 📈 Stock Market Data Analysis
 
-##📌 Project Overview
+
+## 📌 Project Overview
+
 This project analyses stock market information in order to analyse various aspects including share prices, returns and volumes. Python is used to gather and prepare the data for analysis. SQL is then used to query and analyse the stock market data. Finally Power BI is used to produce visualisations to present the data.
 
 We aim to recognise and analyse patterns within stock market data and analyse the performance of different stocks to provide useful analysis.
+
 
 ## 🎯 Objectives
 
@@ -13,6 +16,7 @@ We aim to recognise and analyse patterns within stock market data and analyse th
 - Analyse stock market moving average and volatility.
 - Compare performance of different stocks.
 - Produce interactive visualisation dashboards.
+  
 
 ## 🛠️ Technologies & Tools
 
@@ -25,6 +29,7 @@ We aim to recognise and analyse patterns within stock market data and analyse th
 - **Data Processing:** Power Query, DAX
 - **Development:** Jupyter Notebook
 - **Version Control:** Git & GitHub
+
 
 ## 📊 Dataset
 
@@ -39,7 +44,7 @@ Historical stock market data was obtained via Yahoo Finance (using the yfinance 
 - Larsen & Toubro (L&T)
 - NIFTY 50 Index
 
-**From:** Jan 2023 – Dec 2025.
+**From:** Jan 2023 - Dec 2025.
 
 **The following data was captured:**
 
@@ -50,6 +55,7 @@ Historical stock market data was obtained via Yahoo Finance (using the yfinance 
 - Close
 - Adj Close
 - Volume
+
 
 ## ⚙️ Project Workflow
 
@@ -62,12 +68,13 @@ Exploratory Data Analysis was undertaken to analyse:
 - Share price history
 - Daily and monthly returns
 - Trading volumes
-- Moving average and volatility – for stocks
+- Moving average and volatility - for stocks
 - Performance of stocks (for the chosen time period)
 
 Processed data was loaded into Microsoft SQL Server. Queries were run to further analyse stock price information, returns and volume. Views were also produced to support analysis.
 
 Interactive dashboards were produced to display stock market analysis. Analysis was undertaken of stock price and monthly stock performance. Normalised stock performance was compared. Analysis was also carried out to assess the relationship between risk and return together with analysing monthly returns.
+
 
 ## 📁 Repository Structure
 
@@ -94,12 +101,14 @@ Stock-Market-Data-Analysis/
 └── README.md
 ```
 
+
 ## Future enhancements
 
 - Introduce further analysis parameters.
-- Investigate further stocks (and/or extend the time frame analysed).
+- Include more stocks and analyse a longer time period.
 - Further develop SQL queries.
 - Continue to analyse (and derive further insight from) stocks.
+
 
 ## Author
 
